@@ -1,0 +1,12 @@
+.grafico__titulo {
+  font-size: var(--text-lg);
+}
+
+.grafico__texto {
+  margin-block: var(--space-1) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.grafico__area {
+  height: 20rem;
+}

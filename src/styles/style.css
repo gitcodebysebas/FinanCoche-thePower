@@ -1,0 +1,156 @@
+/* 
+  style.css — sistema de diseño de FinanCoche
+  Todas las decisiones visuales (colores, espacios, tipografía...) viven aquí
+  como variables. Los componentes solo usan variables, nunca valores sueltos. 
+*/
+
+:root {
+  /* Colores */
+  --color-primary: #1e4fd6;
+  --color-primary-dark: #163a9e;
+  --color-primary-soft: #e8eefc;
+  --color-accent: #f2a516;
+  --color-accent-soft: #fdf1d6;
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-text: #14213d;
+  --color-muted: #5b6b82;
+  --color-border: #dfe5ee;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+
+  /* Tipografía */
+  --font-base: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-hero: clamp(2rem, 5vw, 3.25rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-black: 800;
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* Espaciado (escala de 4 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Forma y profundidad */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(20 33 61 / 6%);
+  --shadow-md: 0 8px 24px rgb(20 33 61 / 8%);
+
+  /* Layout */
+  --container-width: 72rem;
+  --navbar-height: 4.5rem;
+  --transition: 0.18s ease;
+}
+
+/* ---------- Reset y base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-black);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Utilidades reutilizables ---------- */
+
+.container {
+  width: min(100% - 2 * var(--space-4), var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-7);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5);
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

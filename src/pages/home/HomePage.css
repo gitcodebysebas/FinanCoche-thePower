@@ -1,0 +1,44 @@
+.hero {
+  padding-block: var(--space-8);
+  background: linear-gradient(180deg, var(--color-primary-soft), var(--color-bg));
+}
+
+.hero__inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.hero h1 {
+  max-width: 40rem;
+  font-size: var(--text-hero);
+}
+
+.hero__texto {
+  max-width: 36rem;
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+.hero__acciones {
+  margin-top: var(--space-2);
+}
+
+.ventajas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ventajas__item {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.ventajas__item h2 {
+  font-size: var(--text-lg);
+}
