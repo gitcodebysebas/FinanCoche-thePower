@@ -1,0 +1,76 @@
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.nav-dropdown__flecha {
+  transition: transform var(--transition);
+}
+
+.nav-dropdown__flecha--abierta {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown__lista {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 11;
+  min-width: 13rem;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-dropdown__opcion {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-dropdown__opcion:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.nav-dropdown__opcion.active {
+  color: var(--color-primary-dark);
+  font-weight: var(--weight-bold);
+}
+
+/* En móvil el desplegable se integra en el menú en lugar de flotar */
+@media (max-width: 52rem) {
+  .nav-dropdown__boton {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-dropdown__lista {
+    position: static;
+    min-width: 0;
+    margin-top: var(--space-1);
+    box-shadow: none;
+    border: 0;
+    border-left: 3px solid var(--color-primary-soft);
+    border-radius: 0;
+    padding: 0 0 0 var(--space-3);
+  }
+}

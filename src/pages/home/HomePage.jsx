@@ -29,7 +29,7 @@ export default function HomePage() {
             online.
           </p>
           <div className="hero__acciones">
-            <Button to="/simulador">Probar el simulador</Button>
+            <Button to="/financia-coche">Probar el simulador</Button>
           </div>
         </div>
       </section>

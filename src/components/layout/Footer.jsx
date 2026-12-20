@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <p>
-          <strong>FinanCoche</strong> · Proyecto final de desarrollo web
+          <strong>FinanCoche</strong> © {new Date().getFullYear()}
         </p>
         <p className="text-muted">
           Las simulaciones son orientativas y no constituyen una oferta vinculante.
