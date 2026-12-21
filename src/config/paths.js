@@ -1,9 +1,4 @@
-import mongoose from "mongoose";
+import { fileURLToPath } from "node:url";
 
-export async function connectDB() {
-  if (!process.env.MONGO_URI) {
-    throw new Error("Falta MONGO_URI en el archivo .env");
-  }
-  await mongoose.connect(process.env.MONGO_URI);
-  console.log(`MongoDB conectado: ${mongoose.connection.name}`);
-}
+// Carpeta src/data, donde están los CSV
+export const DATA_DIR = fileURLToPath(new URL("../data", import.meta.url));

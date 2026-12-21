@@ -1,27 +1,23 @@
 import path from "node:path";
-import Vehiculo from "../models/Vehiculo.js";
+import Vehiculo from "../api/models/Vehiculo.js";
 import { readCsv } from "../utils/readCsv.js";
 import { DATA_DIR } from "../config/paths.js";
 
-// Convierte una fila del CSV (texto) en un documento de Vehiculo
-export const fromRow = (fila) => ({
-  matricula: fila.matricula,
-  marca: fila.marca,
-  modelo: fila.modelo,
-  anio: Number(fila.anio),
-  km: Number(fila.km),
-  combustible: fila.combustible,
-  cambio: fila.cambio,
-  color: fila.color,
-  precio: Number(fila.precio),
-  estado: fila.estado,
-  imagen: fila.imagen,
-});
-
-// Devuelve un Map matricula -> _id para enlazar las solicitudes
-export async function seedVehiculos() {
+// Coches del concesionario (propietario: admin), ya aprobados.
+// Devuelve un Map matricula -> _id
+export async function seedVehiculos(adminId) {
   const filas = readCsv(path.join(DATA_DIR, "vehiculos.csv"));
-  const docs = await Vehiculo.insertMany(filas.map(fromRow));
+  const docs = await Vehiculo.insertMany(
+    filas.map((f) => ({
+      ...f,
+      anio: Number(f.anio),
+      km: Number(f.km),
+      precio: Number(f.precio),
+      propietario: adminId,
+      revision: "aprobado",
+    }))
+  );
   console.log(`Vehículos creados: ${docs.length}`);
-  return new Map(docs.map((doc) => [doc.matricula, doc._id]));
+  return new Map(docs.map((d) => [d.matricula, d._id]));
 }
+
