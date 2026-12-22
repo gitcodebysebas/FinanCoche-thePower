@@ -10,6 +10,9 @@ export const postSolicitud = async (req, res) => {
     if (coche.propietario.equals(req.user._id))
     return res.status(400).json({ message: "No puedes comprar tu propio coche" });
 
+    if (Number(entrada ?? 0) >= coche.precio)
+        return res.status(400).json({ message: "La entrada debe ser menor que el precio" });
+
     const cliente = await Cliente.findOne({ usuario: req.user._id });
     if (tipo === "financiacion" && !cliente?.documentos.length)
     return res.status(400).json({ message: "Completa tu perfil y sube tu documentación" });

@@ -11,6 +11,7 @@ import CatalogoPage from "./pages/public/CatalogoPage.jsx";
 import VehiculoPage from "./pages/public/VehiculoPage.jsx";
 import VenderPage from "./pages/user/VenderPage.jsx";
 import MiCuentaPage from "./pages/user/MiCuentaPage.jsx";
+import PerfilPage from "./pages/user/PerfilPage.jsx";
 
 // El simulador carga la librería de gráficos (la parte más pesada de la app),
 // así que se descarga solo cuando el usuario entra en esa página.
@@ -32,6 +33,7 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute rol="user" />}>
             <Route path="mi-cuenta" element={<MiCuentaPage />} />
+            <Route path="mi-cuenta/financiacion" element={<PerfilPage />} />
           </Route>
           <Route element={<ProtectedRoute rol="admin" />}>
             <Route path="admin" element={<EnConstruccionPage titulo="Panel de administración" />} />

@@ -1,3 +1,4 @@
+import Button from "../../components/ui/Button.jsx";
 import RangeField from "../../components/ui/RangeField.jsx";
 import ModoSelector from "../../features/simulador/components/ModoSelector.jsx";
 import ResultadoPanel from "../../features/simulador/components/ResultadoPanel.jsx";
@@ -75,6 +76,9 @@ export default function SimuladorPage() {
 
         <div className="simulador__resultados">
           <ResultadoPanel modo={estado.modo} plazo={estado.plazo} resultado={resultado} />
+          <Button to={`/comprar-coche?precioMax=${Math.round(resultado.precioCoche)}&entrada=${estado.entrada}&plazo=${estado.plazo}`}>
+            Ver coches para financiar
+          </Button>
           <GraficoAmortizacion datos={resultado.datosGrafico} />
         </div>
       </div>

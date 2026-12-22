@@ -1,85 +1,30 @@
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import Button from "../../components/ui/Button.jsx";
-import Aviso from "../../components/vehiculos/Aviso.jsx";
 import VehiculoForm from "../../components/vehiculos/VehiculoForm.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { borrarVehiculo, editarVehiculo, getMisVehiculos } from "../../services/vehiculos.js";
-import { getMisSolicitudes } from "../../services/solicitudes.js";
+import { useAuth } from "../../hooks/useAuth.js";
+import { inicioSegunRol } from "../../context/authContext.js";
+import { venderVehiculo } from "../../services/vehiculos.js";
 import { mensajeError } from "../../services/http.js";
-import { formatEuro } from "../../utils/format.js";
 
-export default function MiCuentaPage() {
-    const coches = useApi(getMisVehiculos);
-    const solicitudes = useApi(getMisSolicitudes);
-    const [accion, setAccion] = useState(null); // { id, tipo: "editar" | "borrar" }
+export default function VenderPage() {
+    const navigate = useNavigate();
+    const { usuario } = useAuth();
 
-    const ejecutar = async (peticion, mensaje) => {
+    const guardar = async (datos, fotos) => {
         try {
-            await peticion();
-            toast.success(mensaje);
-            setAccion(null);
-            coches.recargar();
+            await venderVehiculo(datos, fotos);
+            toast.success("Coche enviado. Queda pendiente de revisión");
+            navigate(inicioSegunRol(usuario));
         } catch (e) {
-        toast.error(mensajeError(e));
+            toast.error(mensajeError(e));
         }
     };
 
     return (
         <section className="container section">
-        <h1>Mi cuenta</h1>
-        <div className="acciones">
-            <Button to="/vender-coche">Vender un coche</Button>
-            <Button to="/comprar-coche" variant="ghost">Ver catálogo</Button>
-        </div>
-
-        <h2>Mis coches</h2>
-        <Aviso cargando={coches.cargando} error={coches.error} />
-        {coches.datos?.length === 0 && <p className="text-muted">Aún no has subido ningún coche.</p>}
-        {coches.datos?.map((c) => (
-            <article key={c._id} className="card">
-            <strong>{c.marca} {c.modelo} · {c.matricula}</strong>
-            <p>{formatEuro(c.precio)} · Revisión: {c.revision} · Venta: {c.estado}</p>
-            {c.motivoRechazo && <p className="auth__error">Motivo: {c.motivoRechazo}</p>}
-
-            {c.estado === "disponible" && (
-                <div className="acciones">
-                {accion?.id === c._id ? (
-                    <>
-                    {accion.tipo === "borrar" && (
-                        <Button onClick={() => ejecutar(() => borrarVehiculo(c._id), "Coche eliminado")}>Sí, eliminar</Button>
-                    )}
-                    <Button variant="ghost" onClick={() => setAccion(null)}>Cancelar</Button>
-                    </>
-                ) : (
-                    <>
-                    <Button variant="ghost" onClick={() => setAccion({ id: c._id, tipo: "editar" })}>Editar</Button>
-                    <Button variant="ghost" onClick={() => setAccion({ id: c._id, tipo: "borrar" })}>Eliminar</Button>
-                    </>
-                )}
-                </div>
-            )}
-            {accion?.id === c._id && accion.tipo === "editar" && (
-                <VehiculoForm
-                inicial={c}
-                textoBoton="Guardar y enviar a revisión"
-                onGuardar={(datos) => ejecutar(() => editarVehiculo(c._id, datos), "Cambios enviados a revisión")}
-                />
-            )}
-            </article>
-        ))}
-
-        <h2>Mis solicitudes</h2>
-        <Aviso cargando={solicitudes.cargando} error={solicitudes.error} />
-        {solicitudes.datos?.length === 0 && <p className="text-muted">No tienes solicitudes.</p>}
-        <ul>
-            {solicitudes.datos?.map((s) => (
-            <li key={s._id}>
-                {s.vehiculo ? `${s.vehiculo.marca} ${s.vehiculo.modelo}` : "Vehículo retirado"} · {s.tipo} · {s.estado}
-                {s.motivoRechazo && ` (${s.motivoRechazo})`}
-            </li>
-            ))}
-        </ul>
+        <h1>Vender coche</h1>
+        <p className="text-muted">Un administrador lo revisará antes de publicarlo.</p>
+        <VehiculoForm conFotos textoBoton="Enviar a revisión" onGuardar={guardar} />
         </section>
     );
 }

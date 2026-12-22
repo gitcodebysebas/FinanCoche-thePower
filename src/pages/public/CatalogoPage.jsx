@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useApi } from "../../hooks/useApi.js";
 import { getCatalogo } from "../../services/vehiculos.js";
 import Aviso from "../../components/vehiculos/Aviso.jsx";
@@ -8,7 +9,8 @@ export default function CatalogoPage() {
     const { datos, cargando, error } = useApi(getCatalogo);
     const [busqueda, setBusqueda] = useState("");
     const [combustible, setCombustible] = useState("");
-    const [precioMax, setPrecioMax] = useState("");
+    const [params] = useSearchParams();
+    const [precioMax, setPrecioMax] = useState(params.get("precioMax") ?? "");
 
     const coches = (datos ?? []).filter(
         (c) =>
