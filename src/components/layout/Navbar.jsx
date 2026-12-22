@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth.js";
+import { inicioSegunRol } from "../../context/authContext.js";
 import NavDropdown from "./NavDropdown.jsx";
 import "./Navbar.css";
 
@@ -21,6 +23,13 @@ function IconoUsuario() {
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false);
   const cerrarMenu = () => setAbierto(false);
+  const { usuario, cerrarSesion } = useAuth();
+  const navigate = useNavigate();
+
+  const salir = () => {
+    cerrarSesion();
+    navigate("/");
+  };
 
   return (
     <header className="navbar">
@@ -51,10 +60,23 @@ export default function Navbar() {
             </NavLink>
           </nav>
 
-          <NavLink to="/login" className="navbar__login" onClick={cerrarMenu}>
-            <IconoUsuario />
-            Iniciar sesión
-          </NavLink>
+          {usuario ? (
+            <div className="navbar__sesion">
+              <NavDropdown
+                label={usuario.userName}
+                items={[
+                  { to: inicioSegunRol(usuario), label: usuario.role === "admin" ? "Panel" : "Mi cuenta" },
+                  { label: "Cerrar sesión", onClick: salir },
+                ]}
+                onNavigate={cerrarMenu}
+              />
+            </div>
+          ) : (
+            <NavLink to="/login" className="navbar__login" onClick={cerrarMenu}>
+              <IconoUsuario />
+              Iniciar sesión
+            </NavLink>
+          )}
         </div>
       </div>
     </header>

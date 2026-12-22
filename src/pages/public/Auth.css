@@ -1,0 +1,24 @@
+.auth {
+    max-width: 26rem;
+    display: grid;
+    gap: var(--space-4);
+}
+
+.auth__campo {
+    display: grid;
+    gap: var(--space-1);
+    font-weight: var(--weight-medium);
+}
+
+.auth__campo input {
+    width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+}
+
+.auth__error {
+    color: var(--color-danger);
+    font-size: var(--text-sm);
+}

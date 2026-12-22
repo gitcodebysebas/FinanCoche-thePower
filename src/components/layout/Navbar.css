@@ -135,3 +135,7 @@
     border-radius: 0;
   }
 }
+
+.navbar__sesion {
+  justify-self: end;
+}

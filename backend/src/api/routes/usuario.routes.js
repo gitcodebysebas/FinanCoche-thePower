@@ -9,4 +9,5 @@ router.post("/login", c.login);
 router.get("/", isAuth, isAdmin, c.getUsuarios);
 router.patch("/:id/role", isAuth, isAdmin, c.cambiarRol);
 router.delete("/:id", isAuth, c.deleteUsuario);
+router.get("/me", isAuth, c.getMe);
 export default router;

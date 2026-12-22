@@ -15,7 +15,7 @@ export default function NavDropdown({ label, items, onNavigate }) {
   const { pathname } = useLocation();
 
   // El botón se marca como activo cuando la página actual es una de sus opciones
-  const activo = items.some(({ to }) => pathname.startsWith(to));
+  const activo = items.some(({ to }) => to && pathname.startsWith(to));
 
   useEffect(() => {
     if (!abierto) return;
@@ -72,11 +72,24 @@ export default function NavDropdown({ label, items, onNavigate }) {
 
       {abierto && (
         <ul id={listaId} className="nav-dropdown__lista">
-          {items.map(({ to, label: etiqueta }) => (
-            <li key={to}>
-              <NavLink to={to} className="nav-dropdown__opcion" onClick={alElegirOpcion}>
-                {etiqueta}
-              </NavLink>
+          {items.map(({ to, label: etiqueta, onClick }) => (
+            <li key={etiqueta}>
+              {to ? (
+                <NavLink to={to} className="nav-dropdown__opcion" onClick={alElegirOpcion}>
+                  {etiqueta}
+                </NavLink>
+              ) : (
+                <button
+                  type="button"
+                  className="nav-dropdown__opcion nav-dropdown__accion"
+                  onClick={() => {
+                    alElegirOpcion();
+                    onClick();
+                  }}
+                >
+                  {etiqueta}
+                </button>
+              )}
             </li>
           ))}
         </ul>
