@@ -71,3 +71,11 @@ export const deleteVehiculo = async (req, res) => {
     await vehiculo.deleteOne();
     res.json({ message: "Vehículo eliminado" });
 };
+
+export const getVehiculo = async (req, res) => {
+    const vehiculo = await Vehiculo.findOne({
+        _id: req.params.id, revision: "aprobado", estado: "disponible",
+    }).select(PRIVADOS);
+    if (!vehiculo) return res.status(404).json({ message: "Vehículo no encontrado" });
+    res.json(vehiculo);
+};

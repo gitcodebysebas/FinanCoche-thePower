@@ -69,3 +69,5 @@ export const deleteUsuario = async (req, res) => {
     await usuario.deleteOne();
     res.json({ message: "Usuario eliminado" });
 };
+
+export const getMe = async (req, res) => res.json(req.user);

@@ -4,25 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "seed": "node src/seeds/index.js --borrar"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.24",
     "axios": "^1.22.0",
-    "bcrypt": "^6.0.0",
-    "cloudinary": "^1.41.3",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.13.6",
-    "multer": "^2.5.0",
-    "multer-storage-cloudinary": "^4.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
