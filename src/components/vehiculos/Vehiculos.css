@@ -1,0 +1,56 @@
+.coches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+}
+
+.coche {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.coche__foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.coche__foto--vacia {
+    display: grid;
+    place-items: center;
+    background: var(--color-primary-soft);
+    color: var(--color-muted);
+}
+
+.coche__titulo {
+    font-size: var(--text-lg);
+}
+
+.filtros,
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.filtros > *,
+.coche-form select {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+}
+
+.coche-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-4);
+    align-items: start;
+    margin-top: var(--space-4);
+}

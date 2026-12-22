@@ -7,9 +7,17 @@ import NotFoundPage from "./pages/NotFound/NotFoundPage.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import LoginPage from "./pages/public/LoginPage.jsx";
 import RegisterPage from "./pages/public/RegisterPage.jsx";
+import CatalogoPage from "./pages/public/CatalogoPage.jsx";
+import VehiculoPage from "./pages/public/VehiculoPage.jsx";
+import VenderPage from "./pages/user/VenderPage.jsx";
+import MiCuentaPage from "./pages/user/MiCuentaPage.jsx";
 
+// El simulador carga la librería de gráficos (la parte más pesada de la app),
+// así que se descarga solo cuando el usuario entra en esa página.
 const SimuladorPage = lazy(() => import("./pages/Simulador/SimuladorPage.jsx"));
 
+// Todas las rutas de la aplicación en un único sitio.
+// Las secciones marcadas como EnConstruccion se irán sustituyendo por su página real.
 export default function App() {
   return (
     <Suspense fallback={<p className="container section text-muted">Cargando…</p>}>
@@ -17,12 +25,13 @@ export default function App() {
         <Route element={<MainLayout />}>
           <Route index element={<HomePage />} />
           <Route path="financia-coche" element={<SimuladorPage />} />
-          <Route path="comprar-coche" element={<EnConstruccionPage titulo="Comprar coche" />} />
+          <Route path="comprar-coche" element={<CatalogoPage />} />
+          <Route path="comprar-coche/:id" element={<VehiculoPage />} />
           <Route element={<ProtectedRoute />}>
-            <Route path="vender-coche" element={<EnConstruccionPage titulo="Vender coche" />} />
+            <Route path="vender-coche" element={<VenderPage />} />
           </Route>
           <Route element={<ProtectedRoute rol="user" />}>
-            <Route path="mi-cuenta" element={<EnConstruccionPage titulo="Mi cuenta" />} />
+            <Route path="mi-cuenta" element={<MiCuentaPage />} />
           </Route>
           <Route element={<ProtectedRoute rol="admin" />}>
             <Route path="admin" element={<EnConstruccionPage titulo="Panel de administración" />} />
