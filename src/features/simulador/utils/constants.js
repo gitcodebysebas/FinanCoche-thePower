@@ -10,6 +10,9 @@ export const LIMITES = {
 // La entrada no puede superar este porcentaje del precio
 export const ENTRADA_MAXIMA_SOBRE_PRECIO = 0.5;
 
+// Condiciones de las cuotas que se muestran en el catálogo
+export const FINANCIACION_CATALOGO = { tin: 0.06, meses: 60, entradaPct: 0.2 };
+
 export const MODOS = {
   PRECIO: "precio", // Sé qué coche quiero y cuánto cuesta
   CUOTA: "cuota", // Sé cuánto puedo pagar al mes

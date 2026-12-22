@@ -29,7 +29,7 @@ export default function PerfilPage() {
       <Aviso cargando={cargando} error={error} />
       {!cargando && !error && (
         <>
-          <p className="text-muted">Documentos subidos: {perfil?.numDocumentos ?? 0}</p>
+          <p className="text-muted">Sube el DNI por delante, por detrás y tu última nómina (PDF, JPG o PNG).</p>
           <PerfilForm perfil={perfil} onGuardar={guardar} />
         </>
       )}

@@ -6,6 +6,7 @@ import Button from "../ui/Button.jsx";
 import Campo from "../../pages/public/Campo.jsx";
 import "../../pages/public/Auth.css";
 import "../vehiculos/Vehiculos.css";
+import { DOCUMENTOS } from "../../utils/documentos.js";
 
 const SITUACIONES = ["Indefinido", "Temporal", "Autónomo", "Funcionario", "Pensionista"];
 const texto = z.string().trim().min(1, "Obligatorio");
@@ -28,12 +29,11 @@ export default function PerfilForm({ perfil, onGuardar }) {
   });
 
   const enviar = (datos, evento) => {
-    const input = evento.target.elements.documentos;
-    const documentos = [...input.files];
-    if (documentos.length > 5) return toast.error("Máximo 5 documentos por envío");
-    if (documentos.some((d) => d.size > 5 * 1024 * 1024)) return toast.error("Cada documento debe pesar menos de 5 MB");
+    const inputs = DOCUMENTOS.map(({ tipo }) => evento.target.elements[tipo]);
+    const documentos = inputs.filter((i) => i.files[0]).map((i) => ({ tipo: i.name, archivo: i.files[0] }));
+    if (documentos.some((d) => d.archivo.size > 5 * 1024 * 1024)) return toast.error("Cada documento debe pesar menos de 5 MB");
     return onGuardar(datos, documentos).then((guardado) => {
-      if (guardado) input.value = ""; // evita subir dos veces lo mismo
+      if (guardado) inputs.forEach((i) => (i.value = "")); // evita subir dos veces lo mismo
     });
   };
 
@@ -52,8 +52,17 @@ export default function PerfilForm({ perfil, onGuardar }) {
         </select>
         {errors.situacionLaboral && <span className="auth__error">{errors.situacionLaboral.message}</span>}
       </label>
-      <Campo label="Documentos (nóminas, DNI…)" type="file" name="documentos" multiple accept="application/pdf,image/jpeg,image/png" />
+      {DOCUMENTOS.map(({ tipo, etiqueta }) => (
+        <Campo
+          key={tipo}
+          label={perfil?.tiposDocumentos?.includes(tipo) ? `${etiqueta} ✓ subido` : etiqueta}
+          type="file"
+          name={tipo}
+          accept="application/pdf,image/jpeg,image/png"
+        />
+      ))}
       <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "Guardando…" : "Guardar perfil"}</Button>
     </form>
   );
 }
+

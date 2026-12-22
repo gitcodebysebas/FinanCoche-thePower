@@ -14,7 +14,8 @@ export const borrarArchivos = (archivos = [], type = "upload") =>
     );
 
 export const borrarSubidos = (req) => {
-    const files = req.file ? [req.file] : req.files ?? [];
+    // req.files es un array (.array) o un objeto por campo (.fields)
+    const files = req.file ? [req.file] : Object.values(req.files ?? {}).flat();
     const type = req.originalUrl.startsWith("/api/clientes") ? "authenticated" : "upload";
     return borrarArchivos(files.map(aArchivo), type);
 };

@@ -13,6 +13,6 @@ export const getMiPerfil = () =>
 export const guardarMiPerfil = (datos, documentos) => {
   const form = new FormData();
   Object.entries(datos).forEach(([campo, valor]) => form.append(campo, valor));
-  documentos.forEach((doc) => form.append("documentos", doc));
+  documentos.forEach(({ tipo, archivo }) => form.append(tipo, archivo));
   return http.put("/clientes/me", form).then((r) => r.data);
 };

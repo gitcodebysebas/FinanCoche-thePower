@@ -29,14 +29,13 @@ export default function MiCuentaPage() {
         <section className="container section">
             <h1>Mi cuenta</h1>
         <div className="acciones">
-            <Button to="/vender-coche">Vender un coche</Button>
-            <Button to="/comprar-coche" variant="ghost">Ver catálogo</Button>
             <Button to="/mi-cuenta/financiacion" variant="ghost">Perfil de financiación</Button>
         </div>
 
         <h2>Mis coches</h2>
         <Aviso cargando={coches.cargando} error={coches.error} />
             {coches.datos?.length === 0 && <p className="text-muted">Aún no has subido ningún coche.</p>}
+            <div className="acciones"><Button to="/vender-coche">Vender coche</Button></div>
             {coches.datos?.map((c) => (
         <article key={c._id} className="card">
             <strong>{c.marca} {c.modelo} · {c.matricula}</strong>
@@ -73,6 +72,7 @@ export default function MiCuentaPage() {
         <h2>Mis solicitudes</h2>
         <Aviso cargando={solicitudes.cargando} error={solicitudes.error} />
             {solicitudes.datos?.length === 0 && <p className="text-muted">No tienes solicitudes.</p>}
+            <div className="acciones"><Button to="/comprar-coche">Elegir coche</Button></div>
         <ul>
             {solicitudes.datos?.map((s) => (
             <li key={s._id}>
@@ -84,3 +84,4 @@ export default function MiCuentaPage() {
     </section>
     );
 }
+

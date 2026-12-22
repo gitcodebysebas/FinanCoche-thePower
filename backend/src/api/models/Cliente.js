@@ -3,6 +3,8 @@ import archivoSchema from "./archivo.schema.js";
 
 export const SITUACIONES_LABORALES = ["Indefinido", "Temporal", "Autónomo", "Funcionario", "Pensionista"];
 
+export const TIPOS_DOCUMENTO = ["dniDelante", "dniDetras", "nomina"];
+
 // Perfil financiero de un Usuario (el email ya está en Usuario)
 const clienteSchema = new mongoose.Schema(
     {

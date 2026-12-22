@@ -54,3 +54,8 @@
     align-items: start;
     margin-top: var(--space-4);
 }
+
+.acciones + h2 {
+    margin-top: var(--space-6);
+}
+

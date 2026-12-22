@@ -1,6 +1,6 @@
 import Solicitud from "../models/Solicitud.js";
 import Vehiculo from "../models/Vehiculo.js";
-import Cliente from "../models/Cliente.js";
+import Cliente, { TIPOS_DOCUMENTO } from "../models/Cliente.js";
 
 // COMPRAR o FINANCIAR
 export const postSolicitud = async (req, res) => {
@@ -14,7 +14,8 @@ export const postSolicitud = async (req, res) => {
         return res.status(400).json({ message: "La entrada debe ser menor que el precio" });
 
     const cliente = await Cliente.findOne({ usuario: req.user._id });
-    if (tipo === "financiacion" && !cliente?.documentos.length)
+    const completa = TIPOS_DOCUMENTO.every((t) => cliente?.documentos.some((d) => d.tipo === t));
+    if (tipo === "financiacion" && !completa)
     return res.status(400).json({ message: "Completa tu perfil y sube tu documentación" });
 
     const repetida = await Solicitud.exists({ usuario: req.user._id, vehiculo, estado: "pendiente" });
