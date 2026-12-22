@@ -1,16 +1,20 @@
-const cloudinary = require("cloudinary").v2;
+import { v2 as cloudinary } from "cloudinary";
 
-const connectcloudinary = () => {
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+// Solo avisa: la API puede arrancar aunque Cloudinary falle
+export async function comprobarCloudinary() {
     try {
-        cloudinary.config({
-            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-            api_key: process.env.CLOUDINARY_API_KEY,
-            api_secret: process.env.CLOUDINARY_API_SECRET,
-        });
-        console.log("Connected to Cloudinary");
+        await cloudinary.api.ping();
+        console.log("Cloudinary conectado");
     } catch (error) {
-        console.error("Error connecting to Cloudinary:", error);
+        console.warn("Cloudinary NO conectado:", error.error?.message ?? error.message);
     }
-};
+}
 
-module.exports = { connectcloudinary };
+export default cloudinary;
+
