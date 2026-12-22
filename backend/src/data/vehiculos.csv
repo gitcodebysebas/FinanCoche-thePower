@@ -1,14 +1,14 @@
-matricula,marca,modelo,anio,km,combustible,cambio,color,precio
-2439 VML,Toyota,Corolla,2015,33500,Diésel,Automático,Azul,19250
-9520 JRB,Seat,León,2024,29500,Híbrido,Automático,Azul,10700
-1622 RNZ,Peugeot,208,2021,122000,Gasolina,Manual,Blanco,11350
-5365 TLG,Peugeot,208,2015,159500,Gasolina,Automático,Blanco,8300
-8797 VNB,Peugeot,208,2015,71500,Gasolina,Automático,Blanco,17050
-8489 WLZ,Hyundai,Tucson,2021,51500,Diésel,Automático,Azul,15700
-1601 VGB,Seat,León,2023,61000,Híbrido,Automático,Blanco,11400
-5342 GFB,Opel,Corsa,2016,155000,Diésel,Automático,Blanco,16400
-3308 YMB,Opel,Corsa,2022,151000,Gasolina,Manual,Rojo,11950
-1983 RHB,Toyota,Corolla,2024,131000,Eléctrico,Automático,Gris,14900
+matricula,marca,modelo,anio,km,combustible,cambio,color,precio,imagen
+2439 VML,Toyota,Corolla,2015,33500,Diésel,Automático,Azul,19250,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981204/Toyota_Corolla_2015_33500_Di%C3%A9sel_Autom%C3%A1tico_Azul_19250.png
+9520 JRB,Seat,León,2024,29500,Híbrido,Automático,Azul,10700,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981199/Seat_Le%C3%B3n_2024_29500_H%C3%ADbrido_Autom%C3%A1tico_Azul_10700.webp
+1622 RNZ,Peugeot,208,2021,122000,Gasolina,Manual,Blanco,11350,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981191/Peugeot_208_2021_122000_Gasolina_Manual_Blanco_11350.webp
+5365 TLG,Peugeot,208,2015,159500,Gasolina,Automático,Blanco,8300,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981188/Peugeot_208_2015_159500_Gasolina_Autom%C3%A1tico_Blanco_8300.avif
+8797 VNB,Peugeot,208,2015,71500,Gasolina,Automático,Blanco,17050,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981185/Peugeot_208_2015_71500_Gasolina_Autom%C3%A1tico_Blanco_17050.webp
+8489 WLZ,Hyundai,Tucson,2021,51500,Diésel,Automático,Azul,15700,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981213/Hyundai_Tucson_2021_51500_Di%C3%A9sel_Autom%C3%A1tico_Azul_15700.webp
+1601 VGB,Seat,León,2023,61000,Híbrido,Automático,Blanco,11400,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981195/Seat_Le%C3%B3n_2023_61000_H%C3%ADbrido_Autom%C3%A1tico_Blanco_11400.jpg
+5342 GFB,Opel,Corsa,2016,155000,Diésel,Automático,Blanco,16400,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981179/Opel_Corsa_2016_155000_Di%C3%A9sel_Autom%C3%A1tico_Blanco_16400.webp
+3308 YMB,Opel,Corsa,2022,151000,Gasolina,Manual,Rojo,11950,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981181/Opel_Corsa_2022_151000_Gasolina_Manual_Rojo_11950.jpg
+1983 RHB,Toyota,Corolla,2024,131000,Eléctrico,Automático,Gris,14900,https://res.cloudinary.com/us8mhgy0/image/upload/v1797981205/Toyota_Corolla_2024_131000_El%C3%A9ctrico_Autom%C3%A1tico_Gris_14900.jpg
 8600 VSM,Volkswagen,Golf,2018,35500,Diésel,Manual,Azul,6100
 1032 PDP,Volkswagen,Golf,2020,129500,Eléctrico,Automático,Gris,18800
 7711 NFV,Opel,Corsa,2023,122000,Gasolina,Manual,Negro,9050
