@@ -1,6 +1,19 @@
 import mongoose from "mongoose";
+import archivoSchema from "./archivo.schema.js";
 
 const { ObjectId } = mongoose.Schema.Types;
+
+// Avalista que el usuario añade si le rechazan la financiación
+const fiadorSchema = new mongoose.Schema(
+  {
+    nombre: { type: String, required: true, trim: true },
+    apellidos: { type: String, required: true, trim: true },
+    telefono: { type: String, required: true, trim: true },
+    ingresosMensuales: { type: Number, required: true, min: 0 },
+    documentos: [archivoSchema],
+  },
+  { _id: false }
+);
 
 const solicitudSchema = new mongoose.Schema(
   {
@@ -12,8 +25,10 @@ const solicitudSchema = new mongoose.Schema(
     plazoMeses: { type: Number, min: 12, max: 120, required: function () { return this.tipo === "financiacion"; } },
     estado: { type: String, enum: ["pendiente", "aprobada", "rechazada"], default: "pendiente" },
     motivoRechazo: String,
+    fiador: fiadorSchema,
   },
   { timestamps: true }
 );
 
 export default mongoose.model("Solicitud", solicitudSchema, "solicitudes");
+

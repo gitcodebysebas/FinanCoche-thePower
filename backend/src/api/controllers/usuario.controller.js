@@ -61,6 +61,8 @@ export const deleteUsuario = async (req, res) => {
         { vehiculo: { $in: ids } },
         { estado: "rechazada", motivoRechazo: "Vehículo retirado" }
     );
+    const propias = await Solicitud.find({ usuario: id });
+    await borrarArchivos(propias.flatMap((s) => s.fiador?.documentos ?? []), "authenticated");
     await Solicitud.deleteMany({ usuario: id });
     await borrarArchivos(vehiculos.flatMap((v) => v.imagenes));
     await Vehiculo.deleteMany({ _id: { $in: ids } });

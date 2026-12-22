@@ -59,3 +59,71 @@
     margin-top: var(--space-6);
 }
 
+.financiar {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.financiar__opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-4);
+}
+
+.financiar__opcion {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.financiar__opcion[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+.financiar__opcion strong,
+.financiar__total strong {
+    font-size: var(--text-xl);
+}
+
+.solicitud {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    margin-top: var(--space-4);
+}
+
+.solicitud .coche-form {
+    justify-self: stretch;
+}
+
+.estado {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+}
+
+.estado--pendiente {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+}
+
+.estado--aprobada {
+    background: var(--color-success);
+    color: var(--color-surface);
+}
+
+.estado--rechazada {
+    background: var(--color-danger);
+    color: var(--color-surface);
+}

@@ -58,7 +58,7 @@ export default function VehiculoPage() {
                     )}
                 {envio === "enviada" && <p>Puedes seguirla en <Link to="/mi-cuenta">Mi cuenta</Link>.</p>}
             </div>
-            {usuario?.role === "user" && (
+            {usuario?.role !== "admin" && (
             <>
             <h2>Financiar este coche</h2>
             <FinanciarPanel key={coche._id} coche={coche} />

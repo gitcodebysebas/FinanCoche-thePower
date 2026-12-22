@@ -4,7 +4,6 @@ export const LIMITES = {
   cuotaDeseada: { min: 80, max: 900, step: 10 },
   entrada: { min: 0, max: 20000, step: 100 },
   plazo: { min: 24, max: 96, step: 12 },
-  tinPct: { min: 3, max: 15, step: 0.1 },
 };
 
 // La entrada no puede superar este porcentaje del precio
@@ -23,6 +22,6 @@ export const ESTADO_INICIAL = {
   precio: 18000,
   cuotaDeseada: 250,
   entrada: 3000,
-  plazo: 48,
-  tinPct: 7.9,
+  plazo: FINANCIACION_CATALOGO.meses,
+  tinPct: FINANCIACION_CATALOGO.tin * 100, // interés fijo
 };

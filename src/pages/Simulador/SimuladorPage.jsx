@@ -65,13 +65,7 @@ export default function SimuladorPage() {
             formatear={formatearPlazo}
           />
 
-          <RangeField
-            label="Tipo de interés (TIN)"
-            value={estado.tinPct}
-            {...LIMITES.tinPct}
-            onChange={(valor) => cambiarCampo("tinPct", valor)}
-            formatear={formatPorcentaje}
-          />
+          <p className="text-muted">Tipo de interés fijo: {formatPorcentaje(estado.tinPct)} TIN</p>
         </div>
 
         <div className="simulador__resultados">
@@ -85,3 +79,4 @@ export default function SimuladorPage() {
     </div>
   );
 }
+

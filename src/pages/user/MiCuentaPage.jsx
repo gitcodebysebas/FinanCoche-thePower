@@ -1,6 +1,8 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../components/ui/Button.jsx";
+import FiadorForm from "../../components/financiacion/FiadorForm.jsx";
+import { ESTADOS_SOLICITUD } from "../../utils/estados.js";
 import Aviso from "../../components/vehiculos/Aviso.jsx";
 import VehiculoForm from "../../components/vehiculos/VehiculoForm.jsx";
 import { useApi } from "../../hooks/useApi.js";
@@ -12,6 +14,7 @@ import { formatEuro } from "../../utils/format.js";
 export default function MiCuentaPage() {
     const coches = useApi(getMisVehiculos);
     const solicitudes = useApi(getMisSolicitudes);
+    const [fiadorEn, setFiadorEn] = useState(null);
     const [accion, setAccion] = useState(null); // { id, tipo: "editar" | "borrar" }
 
     const ejecutar = async (peticion, mensaje) => {
@@ -73,14 +76,25 @@ export default function MiCuentaPage() {
         <Aviso cargando={solicitudes.cargando} error={solicitudes.error} />
             {solicitudes.datos?.length === 0 && <p className="text-muted">No tienes solicitudes.</p>}
             <div className="acciones"><Button to="/comprar-coche">Elegir coche</Button></div>
-        <ul>
-            {solicitudes.datos?.map((s) => (
-            <li key={s._id}>
-                {s.vehiculo ? `${s.vehiculo.marca} ${s.vehiculo.modelo}` : "Vehículo retirado"} · {s.tipo} · {s.estado}
-                {s.motivoRechazo && ` (${s.motivoRechazo})`}
-            </li>
-            ))}
-        </ul>
+        {solicitudes.datos?.map((s) => (
+            <article key={s._id} className="card solicitud">
+                <strong>
+                    {s.vehiculo ? `${s.vehiculo.marca} ${s.vehiculo.modelo}` : "Vehículo retirado"} · {s.tipo === "compra" ? "Compra" : "Financiación"}
+                </strong>
+                <span className={`estado estado--${s.estado}`}>{ESTADOS_SOLICITUD[s.estado]}</span>
+                {s.fiador && <p className="text-muted">Con fiador: {s.fiador.nombre} {s.fiador.apellidos}</p>}
+                {s.motivoRechazo && <p className="text-muted">Motivo: {s.motivoRechazo}</p>}
+                {s.tipo === "financiacion" && s.estado === "rechazada" && !s.fiador && s.vehiculo && (
+                    fiadorEn === s._id ? (
+                        <FiadorForm solicitudId={s._id} onEnviado={() => { setFiadorEn(null); solicitudes.recargar(); }} />
+                    ) : (
+                        <div className="acciones">
+                            <Button onClick={() => setFiadorEn(s._id)}>Añadir un fiador</Button>
+                        </div>
+                    )
+                )}
+            </article>
+        ))}
     </section>
     );
 }
