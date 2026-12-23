@@ -8,7 +8,7 @@ export default function ProtectedRoute({ rol }) {
     const location = useLocation();
 
     if (cargando) return <p className="container section text-muted">Cargando…</p>;
-    if (!usuario) return <Navigate to="/login" replace state={{ desde: location.pathname }} />;
+    if (!usuario) return <Navigate to="/login" replace state={{ desde: location.pathname + location.search }} />;
     if (rol && usuario.role !== rol) return <Navigate to={inicioSegunRol(usuario)} replace />;
     return <Outlet />;
 }

@@ -4,3 +4,9 @@ export const ESTADOS_SOLICITUD = {
   aprobada: "Aprobada",
   rechazada: "Rechazada",
 };
+
+export function nombreCoche({ vehiculo, cocheExterno }) {
+  if (vehiculo) return `${vehiculo.marca} ${vehiculo.modelo}`;
+  if (cocheExterno) return `${cocheExterno.marca} ${cocheExterno.modelo} (coche propio)`;
+  return "Vehículo retirado";
+}

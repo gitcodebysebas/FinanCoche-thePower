@@ -3,8 +3,31 @@ import Vehiculo from "../models/Vehiculo.js";
 import Cliente, { TIPOS_DOCUMENTO } from "../models/Cliente.js";
 import { aArchivo, borrarSubidos, enlaceTemporal } from "../../utils/archivos.js";
 
+const documentacionCompleta = (cliente) =>
+    TIPOS_DOCUMENTO.every((t) => cliente?.documentos.some((d) => d.tipo === t));
+
+// FINANCIAR un coche que no está en el catálogo
+const financiarCocheExterno = async (req, res) => {
+    const { cocheExterno, entrada, plazoMeses } = req.body;
+    if (Number(entrada ?? 0) >= Number(cocheExterno.precio))
+        return res.status(400).json({ message: "La entrada debe ser menor que el precio" });
+
+    const cliente = await Cliente.findOne({ usuario: req.user._id });
+    if (!documentacionCompleta(cliente))
+        return res.status(400).json({ message: "Completa tu perfil y sube tu documentación" });
+
+    const repetida = await Solicitud.exists({ usuario: req.user._id, cocheExterno: { $exists: true }, estado: "pendiente" });
+    if (repetida) return res.status(409).json({ message: "Ya tienes una financiación en estudio para tu coche" });
+
+    const solicitud = await Solicitud.create({
+        tipo: "financiacion", cocheExterno, entrada, plazoMeses, usuario: req.user._id, cliente: cliente._id,
+    });
+    res.status(201).json(solicitud);
+};
+
 // COMPRAR o FINANCIAR
 export const postSolicitud = async (req, res) => {
+    if (req.body?.cocheExterno) return financiarCocheExterno(req, res);
     const { tipo, vehiculo, entrada, plazoMeses } = req.body ?? {};
     const coche = await Vehiculo.findOne({ _id: vehiculo, revision: "aprobado", estado: "disponible" });
     if (!coche) return res.status(404).json({ message: "Vehículo no disponible" });
@@ -15,8 +38,7 @@ export const postSolicitud = async (req, res) => {
         return res.status(400).json({ message: "La entrada debe ser menor que el precio" });
 
     const cliente = await Cliente.findOne({ usuario: req.user._id });
-    const completa = TIPOS_DOCUMENTO.every((t) => cliente?.documentos.some((d) => d.tipo === t));
-    if (tipo === "financiacion" && !completa)
+    if (tipo === "financiacion" && !documentacionCompleta(cliente))
     return res.status(400).json({ message: "Completa tu perfil y sube tu documentación" });
 
     const repetida = await Solicitud.exists({ usuario: req.user._id, vehiculo, estado: "pendiente" });
@@ -43,7 +65,7 @@ export const resolverSolicitud = async (req, res) => {
     const solicitud = await Solicitud.findOne({ _id: req.params.id, estado: "pendiente" });
     if (!solicitud) return res.status(404).json({ message: "No hay solicitud pendiente con ese id" });
 
-    if (estado === "aprobada") {
+    if (estado === "aprobada" && solicitud.vehiculo) {
     // Reserva atómica: evita aprobar dos solicitudes para el mismo coche
     const coche = await Vehiculo.findOneAndUpdate(
         { _id: solicitud.vehiculo, estado: "disponible", revision: "aprobado" },
@@ -73,10 +95,12 @@ export const añadirFiador = async (req, res) => {
     if (!TIPOS_DOCUMENTO.every((t) => req.files?.[t]))
         return rechazar(400, "Sube el DNI por las dos caras y la nómina del fiador");
 
-    const libre = await Vehiculo.exists({ _id: solicitud.vehiculo, estado: "disponible", revision: "aprobado" });
-    if (!libre) return rechazar(409, "El coche ya no está disponible");
-    const repetida = await Solicitud.exists({ usuario: req.user._id, vehiculo: solicitud.vehiculo, estado: "pendiente" });
-    if (repetida) return rechazar(409, "Ya tienes una solicitud en estudio para este coche");
+    if (solicitud.vehiculo) {
+        const libre = await Vehiculo.exists({ _id: solicitud.vehiculo, estado: "disponible", revision: "aprobado" });
+        if (!libre) return rechazar(409, "El coche ya no está disponible");
+        const repetida = await Solicitud.exists({ usuario: req.user._id, vehiculo: solicitud.vehiculo, estado: "pendiente" });
+        if (repetida) return rechazar(409, "Ya tienes una solicitud en estudio para este coche");
+    }
 
     const { nombre, apellidos, telefono, ingresosMensuales } = req.body ?? {};
     solicitud.fiador = {

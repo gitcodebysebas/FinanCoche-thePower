@@ -1,0 +1,19 @@
+.sobre {
+    display: grid;
+    gap: var(--space-6);
+}
+
+.sobre__pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-5);
+}
+
+.sobre__pasos h2,
+.sobre__llamada h2 {
+    font-size: var(--text-xl);
+}
+
+.sobre__llamada {
+    background: var(--color-primary-soft);
+}

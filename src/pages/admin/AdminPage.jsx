@@ -8,6 +8,7 @@ import { useApi } from "../../hooks/useApi.js";
 import * as admin from "../../services/admin.js";
 import { mensajeError } from "../../services/http.js";
 import { formatEuro } from "../../utils/format.js";
+import { ESTADOS_SOLICITUD, nombreCoche } from "../../utils/estados.js";
 import "../../components/vehiculos/Vehiculos.css";
 
 export default function AdminPage() {
@@ -58,7 +59,7 @@ export default function AdminPage() {
       <h2>Solicitudes</h2>
       <div className="filtros">
         <select aria-label="Estado" value={filtro} onChange={(e) => setFiltro(e.target.value)}>
-          <option value="pendiente">Pendientes</option>
+          <option value="pendiente">En estudio</option>
           <option value="aprobada">Aprobadas</option>
           <option value="rechazada">Rechazadas</option>
           <option value="">Todas</option>
@@ -69,16 +70,24 @@ export default function AdminPage() {
       {lista.map((s) => (
         <article key={s._id} className="card">
           <strong>
-            {s.tipo === "compra" ? "Compra" : "Financiación"} · {s.vehiculo ? `${s.vehiculo.marca} ${s.vehiculo.modelo} (${formatEuro(s.vehiculo.precio)})` : "Vehículo retirado"}
+            {s.tipo === "compra" ? "Compra" : "Financiación"} · {nombreCoche(s)}{(s.vehiculo ?? s.cocheExterno) && ` · ${formatEuro((s.vehiculo ?? s.cocheExterno).precio)}`}
           </strong>
-          <p>{s.usuario?.userName} ({s.usuario?.email}) · {s.estado}</p>
+          <p>{s.usuario?.userName} ({s.usuario?.email}) · <span className={`estado estado--${s.estado}`}>{ESTADOS_SOLICITUD[s.estado]}</span></p>
           {s.tipo === "financiacion" && <p>Entrada {formatEuro(s.entrada)} · {s.plazoMeses} meses</p>}
           {s.cliente && (
             <>
               <p className="text-muted">
                 {s.cliente.nombre} {s.cliente.apellidos} · {s.cliente.telefono} · Ingresos {formatEuro(s.cliente.ingresosMensuales)}/mes · {s.cliente.situacionLaboral}
               </p>
-              <Documentos clienteId={s.cliente._id} />
+              <Documentos id={s.cliente._id} />
+            </>
+          )}
+          {s.fiador && (
+            <>
+              <p className="text-muted">
+                Fiador: {s.fiador.nombre} {s.fiador.apellidos} · {s.fiador.telefono} · Ingresos {formatEuro(s.fiador.ingresosMensuales)}/mes
+              </p>
+              <Documentos id={s._id} peticion={admin.getDocumentosFiador} texto="Ver documentos del fiador" />
             </>
           )}
           {s.motivoRechazo && <p className="text-muted">Motivo: {s.motivoRechazo}</p>}

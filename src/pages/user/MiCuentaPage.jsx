@@ -2,6 +2,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../components/ui/Button.jsx";
 import FiadorForm from "../../components/financiacion/FiadorForm.jsx";
+import { nombreCoche } from "../../utils/estados.js";
 import { ESTADOS_SOLICITUD } from "../../utils/estados.js";
 import Aviso from "../../components/vehiculos/Aviso.jsx";
 import VehiculoForm from "../../components/vehiculos/VehiculoForm.jsx";
@@ -79,12 +80,12 @@ export default function MiCuentaPage() {
         {solicitudes.datos?.map((s) => (
             <article key={s._id} className="card solicitud">
                 <strong>
-                    {s.vehiculo ? `${s.vehiculo.marca} ${s.vehiculo.modelo}` : "Vehículo retirado"} · {s.tipo === "compra" ? "Compra" : "Financiación"}
+                    {nombreCoche(s)} · {s.tipo === "compra" ? "Compra" : "Financiación"}
                 </strong>
                 <span className={`estado estado--${s.estado}`}>{ESTADOS_SOLICITUD[s.estado]}</span>
                 {s.fiador && <p className="text-muted">Con fiador: {s.fiador.nombre} {s.fiador.apellidos}</p>}
                 {s.motivoRechazo && <p className="text-muted">Motivo: {s.motivoRechazo}</p>}
-                {s.tipo === "financiacion" && s.estado === "rechazada" && !s.fiador && s.vehiculo && (
+                {s.tipo === "financiacion" && s.estado === "rechazada" && !s.fiador && (s.vehiculo || s.cocheExterno) && (
                     fiadorEn === s._id ? (
                         <FiadorForm solicitudId={s._id} onEnviado={() => { setFiadorEn(null); solicitudes.recargar(); }} />
                     ) : (
@@ -98,4 +99,3 @@ export default function MiCuentaPage() {
     </section>
     );
 }
-

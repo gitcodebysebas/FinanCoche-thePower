@@ -73,10 +73,15 @@ export default function SimuladorPage() {
           <Button to={`/comprar-coche?precioMax=${Math.round(resultado.precioCoche)}&entrada=${estado.entrada}&plazo=${estado.plazo}`}>
             Ver coches para financiar
           </Button>
+          <Button
+            variant="ghost"
+            to={`/financiar-mi-coche?precio=${Math.round(resultado.precioCoche)}&entrada=${estado.entrada}&plazo=${estado.plazo}`}
+          >
+            Solo financiar
+          </Button>
           <GraficoAmortizacion datos={resultado.datosGrafico} />
         </div>
       </div>
     </div>
   );
 }
-
