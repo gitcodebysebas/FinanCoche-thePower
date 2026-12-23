@@ -66,6 +66,7 @@ export default function Navbar() {
                 label={usuario.userName}
                 items={[
                   { to: inicioSegunRol(usuario), label: usuario.role === "admin" ? "Panel" : "Mi cuenta" },
+                  ...(usuario.role === "user" ? [{ to: "/mi-cuenta/favoritos", label: "Mis favoritos" }] : []),
                   { label: "Cerrar sesión", onClick: salir },
                 ]}
                 onNavigate={cerrarMenu}
@@ -82,3 +83,4 @@ export default function Navbar() {
     </header>
   );
 }
+

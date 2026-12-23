@@ -18,4 +18,7 @@ router.get("/", isAuth, isAdmin, c.getUsuarios);
 router.patch("/:id/role", isAuth, isAdmin, c.cambiarRol);
 router.delete("/:id", isAuth, c.deleteUsuario);
 router.get("/me", isAuth, c.getMe);
+router.get("/me/favoritos", isAuth, c.getFavoritos);
+router.put("/me/favoritos/:id", isAuth, c.addFavorito);
+router.delete("/me/favoritos/:id", isAuth, c.removeFavorito);
 export default router;

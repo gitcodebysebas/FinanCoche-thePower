@@ -5,12 +5,152 @@
     margin-top: var(--space-5);
 }
 
-.coche {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
+.card.coche {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
     color: var(--color-text);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.coche:hover,
+.coche:has(:focus-visible) {
+    z-index: 1;
+    transform: scale(1.04);
+    border-color: var(--color-primary);
+    box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coche { transition: none; }
+    .coche:hover,
+    .coche:has(:focus-visible) { transform: none; }
+}
+
+.coche__imagen {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     text-decoration: none;
+}
+
+.coche__imagen .coche__foto {
+    border-radius: 0;
+}
+
+.coche__imagen img.coche__foto {
+    display: block;
+    border-radius: 0;
+}
+
+.coche__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+}
+
+.coche__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+}
+
+.coche__precio {
+    font-size: var(--text-xl);
+}
+
+.coche__cuotas {
+    display: grid;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+}
+
+.coche__cuotas div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.coche__cuotas dd {
+    margin: 0;
+    color: var(--color-primary);
+    font-weight: var(--weight-bold);
+}
+
+.coche__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-3);
+}
+
+.coche__botones > * {
+    flex: 1 1 8rem;
+    padding: var(--space-3);
+    white-space: nowrap;
+    justify-content: center;
+    text-align: center;
+}
+
+.favorito svg {
+    flex-shrink: 0;
+}
+
+.favorito {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: 2px solid var(--color-text);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+}
+
+.favorito[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.marcas {
+    margin-top: var(--space-4);
+}
+
+.marcas legend {
+    float: left;
+    width: 100%;
+    margin-bottom: var(--space-3);
+    font-weight: var(--weight-black);
+}
+
+.marcas__lista {
+    clear: both;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-3);
+}
+
+.marcas label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+}
+
+.marcas input {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
 }
 
 .coche__foto {
@@ -126,4 +266,36 @@
 .estado--rechazada {
     background: var(--color-danger);
     color: var(--color-surface);
+}
+
+.ficha {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+    margin-top: var(--space-4);
+}
+
+.ficha__coche {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.ficha .acciones {
+    align-items: center;
+}
+
+@media (min-width: 56rem) {
+    .ficha:has(.ficha__financiacion) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .ficha:not(:has(.ficha__financiacion)) {
+        max-width: 40rem;
+    }
+}
+
+.financiar__boton {
+    justify-content: center;
+    width: 100%;
+    text-align: center;
 }

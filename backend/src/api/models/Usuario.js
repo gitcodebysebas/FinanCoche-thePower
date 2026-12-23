@@ -8,6 +8,7 @@ const usuarioSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 8, select: false },
     userName: { type: String, required: true, trim: true },
     userImg: archivoSchema,
+    favoritos: [{ type: mongoose.Schema.Types.ObjectId, ref: "Vehiculo" }],
     role: { type: String, enum: ["user", "admin"], default: "user" },
   },
   { timestamps: true }

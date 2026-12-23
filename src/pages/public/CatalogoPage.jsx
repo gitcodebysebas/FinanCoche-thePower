@@ -13,10 +13,17 @@ export default function CatalogoPage() {
     const [params] = useSearchParams();
     const [precioMax, setPrecioMax] = useState(params.get("precioMax") ?? "");
     const [cuotaMax, setCuotaMax] = useState("");
+    const [marcas, setMarcas] = useState([]);
+
+    // Solo las marcas que hay en el catálogo (con el número de coches de cada una)
+    const porMarca = (datos ?? []).reduce((total, c) => ({ ...total, [c.marca]: (total[c.marca] ?? 0) + 1 }), {});
+    const alternarMarca = (marca) =>
+        setMarcas((m) => (m.includes(marca) ? m.filter((x) => x !== marca) : [...m, marca]));
 
     const anios = [...new Set((datos ?? []).map((c) => c.anio))].sort((a, b) => b - a);
     const coches = (datos ?? []).filter(
         (c) =>
+        (marcas.length === 0 || marcas.includes(c.marca)) &&
         (!anio || c.anio === Number(anio)) &&
         (!combustible || c.combustible === combustible) &&
         (!precioMax || c.precio <= Number(precioMax)) &&
@@ -38,6 +45,19 @@ export default function CatalogoPage() {
             <input aria-label="Precio máximo" type="number" min="0" placeholder="Precio máximo" value={precioMax} onChange={(e) => setPrecioMax(e.target.value)} />
             <input aria-label="Cuota máxima al mes" type="number" min="0" placeholder="Cuota máxima (€/mes)" value={cuotaMax} onChange={(e) => setCuotaMax(e.target.value)} />
         </div>
+        {datos && (
+            <fieldset className="card marcas">
+            <legend>Marcas</legend>
+            <div className="marcas__lista">
+                {Object.keys(porMarca).sort().map((marca) => (
+                <label key={marca}>
+                    <input type="checkbox" checked={marcas.includes(marca)} onChange={() => alternarMarca(marca)} />
+                    {marca} <span className="text-muted">({porMarca[marca]})</span>
+                </label>
+                ))}
+            </div>
+            </fieldset>
+        )}
         <Aviso cargando={cargando} error={error} />
         {datos && coches.length === 0 && <p className="text-muted">No hay coches con esos filtros.</p>}
         <div className="coches">

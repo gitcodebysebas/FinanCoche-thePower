@@ -73,3 +73,26 @@ export const deleteUsuario = async (req, res) => {
 };
 
 export const getMe = async (req, res) => res.json(req.user);
+
+// FAVORITOS del usuario que ha iniciado sesión, solo coches que siguen a la venta!
+export const getFavoritos = async (req, res) => {
+    const usuario = await Usuario.findById(req.user._id).populate({
+        path: "favoritos",
+        match: { revision: "aprobado", estado: "disponible" },
+        select: "-propietario -matricula -motivoRechazo",
+    });
+    res.json(usuario.favoritos);
+};
+
+export const addFavorito = async (req, res) => {
+    const { id } = req.params;
+    if (!(await Vehiculo.exists({ _id: id, revision: "aprobado", estado: "disponible" })))
+        return res.status(404).json({ message: "Vehículo no disponible" });
+    await Usuario.updateOne({ _id: req.user._id }, { $addToSet: { favoritos: id } });
+    res.json({ message: "Añadido a favoritos" });
+};
+
+export const removeFavorito = async (req, res) => {
+    await Usuario.updateOne({ _id: req.user._id }, { $pull: { favoritos: req.params.id } });
+    res.json({ message: "Quitado de favoritos" });
+};

@@ -55,21 +55,31 @@ export default function FinanciarPanel({ coche }) {
     }
   };
 
+  const completa = documentacionCompleta(perfil);
+  const ruta = pathname + search;
+
+  // El botón está siempre: lleva a iniciar sesión, a subir documentos o envía la solicitud
   const solicitar = () => {
     if (!usuario) {
-      return <Button to="/login" state={{ desde: pathname + search }}>Inicia sesión para solicitarla</Button>;
+      return <Button to="/login" state={{ desde: ruta }} className="financiar__boton">Financiar este coche</Button>;
     }
     if (cargando || error) return <Aviso cargando={cargando} error={error} />;
-    if (envio === "enviada") return <p><span className="estado estado--pendiente">En estudio</span> Síguela en <Link to="/mi-cuenta">Mi cuenta</Link>.</p>;
-    if (!documentacionCompleta(perfil)) {
+    if (envio === "enviada") {
+      return <p><span className="estado estado--pendiente">En estudio</span> Síguela en <Link to="/mi-cuenta">Mi cuenta</Link>.</p>;
+    }
+    if (!completa) {
       return (
-        <p>
-          Para solicitarla necesitas tu perfil, el DNI por las dos caras y una nómina.{" "}
-          <Link to="/mi-cuenta/financiacion" state={{ volver: pathname + search }}>Completar perfil</Link>
-        </p>
+        <>
+          <Button to="/mi-cuenta/financiacion" state={{ volver: ruta }} className="financiar__boton">Financiar este coche</Button>
+          <p className="text-muted">Primero te pediremos tu perfil, el DNI por las dos caras y una nómina.</p>
+        </>
       );
     }
-    return <Button onClick={enviar} disabled={envio === "enviando"}>Solicitar financiación</Button>;
+    return (
+      <Button onClick={enviar} disabled={envio === "enviando"} className="financiar__boton">
+        {envio === "enviando" ? "Enviando…" : "Financiar este coche"}
+      </Button>
+    );
   };
 
   return (
@@ -95,3 +105,4 @@ export default function FinanciarPanel({ coche }) {
     </div>
   );
 }
+

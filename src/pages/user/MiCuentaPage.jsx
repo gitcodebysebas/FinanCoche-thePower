@@ -33,6 +33,7 @@ export default function MiCuentaPage() {
         <section className="container section">
             <h1>Mi cuenta</h1>
         <div className="acciones">
+            <Button to="/mi-cuenta/favoritos" variant="ghost">Mis favoritos</Button>
             <Button to="/mi-cuenta/financiacion" variant="ghost">Perfil de financiación</Button>
         </div>
 
@@ -99,3 +100,4 @@ export default function MiCuentaPage() {
     </section>
     );
 }
+

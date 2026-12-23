@@ -1,0 +1,10 @@
+.info {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 48rem;
+}
+
+.info h2 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-lg);
+}
